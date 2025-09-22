@@ -1,6 +1,6 @@
 import { registerUser } from "@/api/auth";
 import { useAuth } from "@/context/authContext";
-import { useMutation, useMutationState } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 

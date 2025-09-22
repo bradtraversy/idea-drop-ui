@@ -3,7 +3,7 @@ import axios from "axios";
 import { getStoredAccessToken, setStoredAccessToken } from "./authToken";
 
 const api = axios.create({
-  baseURL: "/api",
+  baseURL: `${import.meta.env.VITE_PRODUCTION_API_URL}/api`,
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",

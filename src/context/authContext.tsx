@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { refreshAccessToken } from "@/api/auth";
+import { setStoredAccessToken } from "@/lib/authToken";
 
 type AuthContextType = {
   accessToken: string | null;
@@ -26,6 +27,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         const { accessToken: newAccessToken, user } =
           await refreshAccessToken();
 
+        setStoredAccessToken(newAccessToken);
         setAccessToken(newAccessToken);
         setUser(user);
       } catch (err: any) {
@@ -33,6 +35,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       }
     })();
   }, []);
+
+  useEffect(() => {
+    setStoredAccessToken(accessToken);
+  }, [accessToken]);
 
   return (
     <AuthContext.Provider

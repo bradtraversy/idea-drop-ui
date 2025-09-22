@@ -1,9 +1,28 @@
+import { logoutUser } from "@/api/auth";
 import { useAuth } from "@/context/authContext";
-import { Link } from "@tanstack/react-router";
+import { useMutation } from "@tanstack/react-query";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Lightbulb } from "lucide-react";
-
 const Header = () => {
-  const { user } = useAuth();
+  const navigate = useNavigate();
+  const { user, setAccessToken, setUser } = useAuth();
+  const { mutateAsync, isPending } = useMutation({
+    mutationFn: logoutUser,
+    onSuccess() {},
+    onError() {},
+  });
+
+  const handleLogout = () => {
+    mutateAsync()
+    .then(() => {
+      setAccessToken(null);
+      setUser(null);
+      navigate({ to: "/" });
+    })
+    .catch((err: any) => {
+      console.error(err.message);
+    });
+  }
   return (
     <header className="bg-white shadow">
       <div className="container mx-auto px-6 py-4 flex justify-between items-center">
@@ -51,8 +70,11 @@ const Header = () => {
               <span className="text-gray-700 font-medium px-2">
                 Welcome, {user.name}
               </span>
-              <button className="cursor-pointer text-red-600 hover:text-red-900 font-medium transition px-3 py-2 leading-none">
-                Logout
+              <button
+                onClick={handleLogout}
+                className="cursor-pointer text-red-600 hover:text-red-900 font-medium transition px-3 py-2 leading-none"
+              >
+                {isPending ? "Logging Out..." : "Logout"}
               </button>
             </>
           )}

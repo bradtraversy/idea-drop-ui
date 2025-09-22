@@ -40,6 +40,6 @@ export const updateIdea = async (
     tags: string[];
   }
 ): Promise<Idea> => {
-  const res = await api.put(`/ideas/${ideaId}`, updatedData);
+  const res = await api.patch(`/ideas/${ideaId}`, updatedData);
   return res.data;
 };
